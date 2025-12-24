@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Impostor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="main-container">
+    <h1>El Impostor</h1>
+
+    <!-- Pantalla inicial -->
+    <div id="homeScreen">
+      <button id="btnHost">Crear partida (Host)</button>
+      <button id="btnPlayer">Unirse a partida (Jugador)</button>
+    </div>
+
+    <!-- Sección HOST -->
+    <div id="hostSection" class="hidden">
+      <div class="top-bar">
+        <button id="btnBackFromHost" class="secondary-button small-button">Atrás</button>
+      </div>
+
+      <h2>Host</h2>
+      <p>Todos los jugadores deben unirse desde su móvil antes de empezar.</p>
+
+      <p class="status-line">
+        Ronda: <span id="roundNumber">0</span>
+        &nbsp;·&nbsp;
+        Tiempo: <span class="timerDisplay">05:00</span>
+      </p>
+
+      <label for="modeSelect">Modo de juego:</label>
+      <select id="modeSelect">
+        <option value="classic">Modo clásico (1 impostor, lo sabe)</option>
+        <option value="hidden">Impostor oculto (1 impostor, no lo sabe)</option>
+        <option value="hint">Impostor con pista</option>
+        <option value="multiImpostors">Impostores al azar (varios, sin palabra)</option>
+        <option value="groups3">Modo grupos (3 palabras / 3 grupos)</option>
+      </select>
+
+      <label for="difficultySelect">Dificultad:</label>
+      <select id="difficultySelect">
+        <option value="easy">Fácil (palabras muy relacionadas)</option>
+        <option value="medium" selected>Media (relación moderada)</option>
+        <option value="hard">Difícil (relación lejana)</option>
+      </select>
+
+      <p class="info-text">
+        Las palabras se eligen automáticamente de una lista oculta. Nadie ve las palabras antes de jugar.
+      </p>
+
+      <h3>Jugadores conectados: <span id="playerCount">0</span></h3>
+      <ul id="playersList"></ul>
+
+      <!-- ORDEN DE TURNOS (solo host) -->
+      <div id="turnOrderBox" class="hidden">
+        <h3>Orden de turnos</h3>
+        <ol id="turnOrderList"></ol>
+      </div>
+
+      <div class="host-buttons">
+        <button id="btnStartGame">Iniciar ronda</button>
+        <button id="btnEndGame" class="secondary-button">Finalizar partida</button>
+      </div>
+    </div>
+
+    <!-- Sección JUGADOR -->
+    <div id="playerSection" class="hidden">
+      <div class="top-bar">
+        <button id="btnBackFromPlayer" class="secondary-button small-button">Atrás</button>
+      </div>
+
+      <h2>Jugador</h2>
+
+      <p class="status-line">
+        Tiempo restante: <span class="timerDisplay">05:00</span>
+      </p>
+      <p id="turnPositionInfo" class="info-text"></p>
+
+      <label>Tu nombre</label>
+      <input id="playerNameInput" type="text" placeholder="Escribe tu nombre" />
+
+      <button id="btnJoinRoom">Unirse a la partida</button>
+
+      <!-- ORDEN DE TURNOS (jugador) -->
+      <div id="playerTurnOrderBox" class="hidden">
+        <h3>Orden de turnos</h3>
+        <ol id="playerTurnOrderList"></ol>
+      </div>
+
+      <div id="playerInfo" class="hidden">
+        <h3>Tu palabra</h3>
+        <p id="secretWord" class="word-display">----</p>
+        <p id="roleMessage"></p>
+        <p class="info-text">
+          No enseñes esta pantalla a nadie 😉
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
