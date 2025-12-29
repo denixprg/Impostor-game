@@ -47,38 +47,67 @@ const classicEasySets = [
   { citizen: 'escalera', citizen2: 'escalera', impostor: 'ascensor' }
 ];
 
-// MEDIA: relación moderada
-const classicMediumSets = [
-  { citizen: 'montaña', citizen2: 'montaña', impostor: 'bosque' },
-  { citizen: 'café', citizen2: 'café', impostor: 'chocolate' },
-  { citizen: 'teatro', citizen2: 'teatro', impostor: 'concierto' },
-  { citizen: 'playa', citizen2: 'playa', impostor: 'barco' },
-  { citizen: 'cámara', citizen2: 'cámara', impostor: 'galería' },
-  { citizen: 'médico', citizen2: 'médico', impostor: 'enfermero' },
-  { citizen: 'teclado', citizen2: 'teclado', impostor: 'ratón' },
-  { citizen: 'bicicleta', citizen2: 'bicicleta', impostor: 'patinete' },
-  { citizen: 'biblioteca', citizen2: 'biblioteca', impostor: 'museo' },
-  { citizen: 'tenis', citizen2: 'tenis', impostor: 'ping-pong' },
-  { citizen: 'autobús', citizen2: 'autobús', impostor: 'tranvía' },
-  { citizen: 'ensalada', citizen2: 'ensalada', impostor: 'sopa' },
-  { citizen: 'mochila', citizen2: 'mochila', impostor: 'maleta' },
-  { citizen: 'bufanda', citizen2: 'bufanda', impostor: 'pañuelo' },
-  { citizen: 'ordenador', citizen2: 'ordenador', impostor: 'portátil' },
-  { citizen: 'gimnasio', citizen2: 'gimnasio', impostor: 'piscina' },
-  { citizen: 'gato', citizen2: 'gato', impostor: 'conejo' },
-  { citizen: 'hamburguesa', citizen2: 'hamburguesa', impostor: 'burrito' },
-  { citizen: 'tren', citizen2: 'tren', impostor: 'aeropuerto' },
-  { citizen: 'naranja', citizen2: 'naranja', impostor: 'limón' },
-  { citizen: 'paraguas', citizen2: 'paraguas', impostor: 'impermeable' },
-  { citizen: 'calle', citizen2: 'calle', impostor: 'avenida' },
-  { citizen: 'wifi', citizen2: 'wifi', impostor: 'datos móviles' },
-  { citizen: 'invierno', citizen2: 'invierno', impostor: 'otoño' },
-  { citizen: 'medicina', citizen2: 'medicina', impostor: 'vitamina' },
-  { citizen: 'reloj', citizen2: 'reloj', impostor: 'calendario' },
-  { citizen: 'vela', citizen2: 'vela', impostor: 'linterna' },
-  { citizen: 'playa', citizen2: 'playa', impostor: 'paseo marítimo' },
-  { citizen: 'cámara', citizen2: 'cámara', impostor: 'videollamada' },
-  { citizen: 'teclado', citizen2: 'teclado', impostor: 'piano' }
+// MEDIA: pool de palabras
+const userMediumWords = [
+  "factotum",
+  "monegros",
+  "jamón",
+  "impostor",
+  "mesa de cristal",
+  "rapi",
+  "calimocho",
+  "fary",
+  "tetas",
+  "jarrón",
+  "rabo",
+  "droga",
+  "papa noel",
+  "gabete",
+  "balón",
+  "ludópata",
+  "cemento",
+  "cuarto",
+  "falete",
+  "huerto",
+  "gallinas",
+  "la que se avecina",
+  "erika",
+  "rumana",
+  "pajas locas",
+  "covid",
+  "pinos",
+  "rayao",
+  "cabezo",
+  "spinner",
+  "petardo",
+  "madrid",
+  "desubique",
+  "navidad",
+  "tik tok",
+  "cerda",
+  "piscina",
+  "desinfectante",
+  "pototo",
+  "ciclismo",
+  "tiroteo",
+  "gitano"
+];
+
+const normalMediumWords = [
+  "árbol","coche","montaña","río","ventana","ordenador","libro","silla","mesa","puerta",
+  "lluvia","sol","nube","mar","playa","camino","puente","edificio","ciudad","pueblo",
+  "bosque","jardín","parque","escuela","universidad","avión","tren","barco","bicicleta","moto",
+  "reloj","calendario","mochila","maleta","cámara","foto","vídeo","radio","televisión","pantalla",
+  "teclado","ratón","altavoz","auriculares","teléfono","móvil","tablet","wifi","internet","correo",
+  "café","té","leche","agua","pan","queso","arroz","pasta","pizza","ensalada",
+  "helado","tarta","galleta","chocolate","vainilla","fresa","limón","naranja","manzana","pera",
+  "plátano","sandía","melón","uva","tomate","lechuga","zanahoria","cebolla","patata","pimiento",
+  "aceite","sal","azúcar","miel","vinagre","mostaza","ketchup","mayonesa","salsa"
+];
+
+const mediumWordPool = [
+  ...userMediumWords,
+  ...normalMediumWords
 ];
 
 // DIFÍCIL: conexión lejana pero realista (Opción C)
@@ -128,6 +157,11 @@ const classicUserSets = [
 ];
 
 function getClassicSetForDifficulty(diff) {
+  if (diff === 'medium') {
+    const word = getRandomItem(mediumWordPool);
+    return { citizen: word, citizen2: word, impostor: word };
+  }
+
   let base;
   switch (diff) {
     case 'easy':
@@ -137,7 +171,7 @@ function getClassicSetForDifficulty(diff) {
       base = classicHardSets;
       break;
     default:
-      base = classicMediumSets;
+      base = classicEasySets;
   }
   const combined = base.concat(classicUserSets);
   return getRandomItem(combined);
